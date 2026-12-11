@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZDS Trenér · Základy Digitálních Systémů (VŠB-TUO)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-dark">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">01</div>
+        <div>
+          <h1 class="brand-title">ZDS Trenér</h1>
+          <p class="brand-sub">Základy Digitálních Systémů · VŠB-TUO</p>
+        </div>
+      </div>
+
+      <nav class="mode-switch" aria-label="Režim procvičování">
+        <button id="btn-mode-infinite" class="mode-btn active" type="button">
+          <span aria-hidden="true">∞</span> Infinite mód
+        </button>
+        <button id="btn-mode-exam" class="mode-btn" type="button">
+          <span aria-hidden="true">📝</span> Zkouška nanečisto
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btn-cheatsheet" class="btn btn-ghost" type="button" title="Otevřít přehled vzorců a tabulek">
+          📖 Tahák / Tabulky
+        </button>
+        <button id="btn-theme" class="btn btn-ghost" type="button" title="Přepnout tmavý / světlý režim">
+          ☀️ Světlý režim
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filtry -->
+    <section class="panel filters-panel" aria-label="Nastavení filtrů">
+      <div class="filters-header">
+        <div class="filter-group-inline">
+          <span class="filter-label">Typ úloh:</span>
+          <div class="seg-control" role="group" aria-label="Typ úloh">
+            <button class="seg-btn active" data-category="all" type="button">Vše</button>
+            <button class="seg-btn" data-category="theory" type="button">Pouze teorie</button>
+            <button class="seg-btn" data-category="calc" type="button">Pouze výpočty</button>
+          </div>
+        </div>
+        <div class="filters-actions">
+          <button id="btn-select-all-topics" class="btn btn-xs btn-ghost" type="button">Vybrat vše</button>
+          <button id="btn-deselect-all-topics" class="btn btn-xs btn-ghost" type="button">Zrušit vše</button>
+          <button id="btn-toggle-filters" class="btn btn-xs btn-ghost" type="button" aria-expanded="true">Skrýt témata ▲</button>
+        </div>
+      </div>
+
+      <div id="topics-grid" class="topics-grid" aria-label="Výběr témat"></div>
+    </section>
+
+    <!-- Infinite mód -->
+    <section id="view-infinite" class="view-section">
+      <!-- Tracker -->
+      <div class="panel tracker-panel" aria-label="Statistiky Infinite módu">
+        <div class="tracker-cards">
+          <div class="stat-card">
+            <span class="stat-label">Celkem otázek</span>
+            <span id="stat-total" class="stat-value">0</span>
+          </div>
+          <div class="stat-card stat-ok">
+            <span class="stat-label">Správně</span>
+            <span id="stat-correct" class="stat-value">0</span>
+          </div>
+          <div class="stat-card stat-err">
+            <span class="stat-label">Špatně</span>
+            <span id="stat-wrong" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Úspěšnost</span>
+            <span id="stat-rate" class="stat-value">–</span>
+          </div>
+          <div class="stat-card stat-streak">
+            <span class="stat-label">Série 🔥</span>
+            <span id="stat-streak" class="stat-value">0</span>
+          </div>
+        </div>
+        <div class="tracker-actions">
+          <button id="btn-topic-stats" class="btn btn-xs btn-ghost" type="button">📊 Detail po tématech</button>
+          <button id="btn-reset-stats" class="btn btn-xs btn-danger-ghost" type="button">↺ Resetovat tracker</button>
+        </div>
+        <div id="topic-stats-drawer" class="topic-stats-drawer hidden"></div>
+      </div>
+
+      <!-- Karta otázky -->
+      <article id="infinite-question-card" class="panel question-card">
+        <!-- Obsah generuje app.js -->
+      </article>
+    </section>
+
+    <!-- Zkouška nanečisto -->
+    <section id="view-exam" class="view-section hidden">
+      <div id="exam-setup" class="panel exam-setup">
+        <h2>Zkouška nanečisto</h2>
+        <p class="muted">Vygeneruje náhodný test z aktuálně zvolených témat a typu úloh (teorie / výpočty). Odpovědi jsou vždy promíchané a výpočty mají náhodné hodnoty.</p>
+        <div class="exam-config-row">
+          <label for="exam-count">Počet otázek:</label>
+          <div class="seg-control" id="exam-count-group">
+            <button class="seg-btn" data-count="10" type="button">10</button>
+            <button class="seg-btn active" data-count="15" type="button">15</button>
+            <button class="seg-btn" data-count="25" type="button">25</button>
+          </div>
+          <button id="btn-start-exam" class="btn btn-primary" type="button">▶ Spustit zkoušku</button>
+        </div>
+      </div>
+
+      <div id="exam-running" class="hidden">
+        <div class="panel exam-bar">
+          <div class="exam-bar-left">
+            <span class="badge badge-topic" id="exam-progress-label">Otázka 1 / 15</span>
+            <span class="exam-timer" id="exam-timer">⏱ 00:00</span>
+          </div>
+          <div class="exam-bar-right">
+            <button id="btn-finish-exam" class="btn btn-primary btn-sm" type="button">✓ Odevzdat celou zkoušku</button>
+            <button id="btn-cancel-exam" class="btn btn-ghost btn-sm" type="button">✕ Ukončit</button>
+          </div>
+        </div>
+        <div id="exam-nav" class="panel exam-nav"></div>
+        <article id="exam-question-card" class="panel question-card"></article>
+        <div class="exam-pager">
+          <button id="btn-exam-prev" class="btn btn-ghost" type="button">← Předchozí</button>
+          <button id="btn-exam-next" class="btn btn-primary" type="button">Další →</button>
+        </div>
+      </div>
+
+      <div id="exam-results" class="hidden"></div>
+    </section>
+  </main>
+
+  <!-- Modál Tahák / Tabulky -->
+  <div id="cheatsheet-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cheatsheet-title">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog panel">
+      <div class="modal-header">
+        <h2 id="cheatsheet-title">📖 Tahák a referenční tabulky ZDS</h2>
+        <button id="btn-close-cheatsheet" class="btn btn-ghost btn-sm" type="button" aria-label="Zavřít">✕</button>
+      </div>
+      <div id="cheatsheet-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/calc_logic.js"></script>
+  <script src="js/calc_numbers.js"></script>
+  <script src="js/calc_advanced.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
