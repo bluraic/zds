@@ -914,6 +914,41 @@ body.theme-light .badge-theory {
   padding-left: 1.2rem;
 }
 
+/* Truth table with inline selects */
+.tt-table {
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.94rem;
+  margin-top: 0.4rem;
+}
+
+.tt-table th, .tt-table td {
+  padding: 0.25rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tt-table th {
+  color: var(--accent);
+  border-bottom: 2px solid var(--border-strong);
+  letter-spacing: 0.12em;
+}
+
+.tt-table td:first-child {
+  letter-spacing: 0.12em;
+  width: 64px;
+}
+
+.tt-active-row {
+  background: var(--accent-soft);
+}
+
+.tt-active-row td:first-child {
+  font-weight: 800;
+  color: var(--accent);
+}
+
 /* Responsive */
 @media (max-width: 720px) {
   .tracker-cards {

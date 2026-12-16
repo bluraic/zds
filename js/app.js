@@ -14,7 +14,8 @@
       .concat(ZDS.THEORY_BANK || [])
       .concat(ZDS.CALC_LOGIC || [])
       .concat(ZDS.CALC_NUMBERS || [])
-      .concat(ZDS.CALC_ADVANCED || []);
+      .concat(ZDS.CALC_ADVANCED || [])
+      .concat(ZDS.EXTRA_EXAM || []);
 
     return raw.map((fn) => {
       const sample = fn();

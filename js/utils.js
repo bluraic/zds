@@ -12,7 +12,8 @@
     { id: 'fixed', name: 'Pevná řádová čárka (Qm.f)', short: 'Pevná čárka (Qm.f)' },
     { id: 'unicode', name: 'Kódování znaků (ASCII, UTF-8/16/32)', short: 'ASCII & Unicode' },
     { id: 'float', name: 'Pohyblivá řádová čárka (IEEE 754)', short: 'Float (IEEE 754)' },
-    { id: 'fsm_c', name: 'Konečné automaty (FSM) a C', short: 'FSM & bitové op. v C' }
+    { id: 'fsm_c', name: 'Konečné automaty (FSM) a C', short: 'FSM & bitové op. v C' },
+    { id: 'extra_exam', name: 'Nové zkouškové úlohy (fotky)', short: 'Nové zkouškové úlohy' }
   ];
 
   const U = {};
@@ -398,6 +399,55 @@
     }
     svg += `<text x="${ox + bw / 2}" y="${oy + bh + 18}" text-anchor="middle" font-weight="700" font-size="12" fill="#111827">MSB</text>`;
     svg += `<text x="${ox + bw * 7 + bw / 2}" y="${oy + bh + 18}" text-anchor="middle" font-weight="700" font-size="12" fill="#111827">LSB</text>`;
+    svg += '</svg></div>';
+    return svg;
+  };
+
+  // Kreslení rozložení bitových polí IEEE 754-2008 ve stylu Úlohy 21
+  U.renderIeeeFieldSvg = function (fmt) {
+    const specs = {
+      binary16: { k: 16, w: 5, t: 10 },
+      binary32: { k: 32, w: 8, t: 23 },
+      binary64: { k: 64, w: 11, t: 52 },
+      binary128: { k: 128, w: 15, t: 112 }
+    };
+    const sp = specs[fmt] || specs.binary16;
+    const msb = sp.k - 1;
+    const expHi = sp.k - 2;
+    const expLo = sp.t;
+    const fracHi = sp.t - 1;
+    const pad2 = (n) => (n < 10 ? '0' + n : String(n));
+
+    const ox = 16;
+    const oy = 26;
+    const bw = 26;
+    const bh = 28;
+    // Struktura boxů: [S] | [expHi][...][expLo] | [fracHi][][...][][0]
+    let svg = `<div class="svg-wrap"><svg width="310" height="72" viewBox="0 0 310 72" xmlns="http://www.w3.org/2000/svg" style="font-family: ui-monospace, monospace; font-size: 12px;">`;
+    const cells = [
+      { top: String(msb), text: '' },
+      { top: String(expHi), text: '' },
+      { top: '', text: '...' },
+      { top: String(expLo), text: '' },
+      { top: pad2(fracHi), text: '' },
+      { top: '', text: '' },
+      { top: '', text: '...' },
+      { top: '', text: '' },
+      { top: '0', text: '' }
+    ];
+    cells.forEach((c, idx) => {
+      const x = ox + idx * bw;
+      svg += `<rect x="${x}" y="${oy}" width="${bw}" height="${bh}" fill="#fff" stroke="#111827" stroke-width="1.4"/>`;
+      if (c.top) {
+        svg += `<text x="${x + bw / 2}" y="${oy - 6}" text-anchor="middle" font-weight="700" fill="#111827">${c.top}</text>`;
+      }
+      if (c.text) {
+        svg += `<text x="${x + bw / 2}" y="${oy + 18}" text-anchor="middle" font-weight="700" fill="#111827">${c.text}</text>`;
+      }
+    });
+    // Tečkované oddělovače polí S|E a E|T
+    svg += `<line x1="${ox + bw}" y1="8" x2="${ox + bw}" y2="${oy + bh + 6}" stroke="#111827" stroke-width="1.2" stroke-dasharray="2,2"/>`;
+    svg += `<line x1="${ox + bw * 4}" y1="8" x2="${ox + bw * 4}" y2="${oy + bh + 6}" stroke="#111827" stroke-width="1.2" stroke-dasharray="2,2"/>`;
     svg += '</svg></div>';
     return svg;
   };

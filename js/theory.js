@@ -1154,16 +1154,16 @@
         topic: 'float',
         category: 'theory',
         title: 'Rozsah posunutého exponentu IEEE 754',
-        promptHtml: '<p>V případě výměnné formy binárního Floating Point formátu podle IEEE 754 se používá exponent (pro uložení do <em>n</em>-bitového pole s posunutím <em>b</em>), který odpovídá rozsahu celého čísla <em>int</em>:</p>',
+        promptHtml: '<p>V případě výměnné formy binárního Floating Point formátu podle IEEE 754 se používá exponent v rozsahu, který je dán:</p>',
         options: [
-          { id: 'c', html: '<span class="expr">−b ≤ int ≤ +(2<sup>n−1</sup> − b)</span>', isCorrect: true },
-          { id: 'd1', html: '<span class="expr">0 ≤ int ≤ 2<sup>n</sup> − 1</span>', isCorrect: false },
-          { id: 'd2', html: '<span class="expr">−(2<sup>n−1</sup> − 1) ≤ int ≤ +(2<sup>n−1</sup>)</span>', isCorrect: false },
+          { id: 'c', html: '<span class="expr">−(2<sup>n−1</sup> − 1) ≤ int ≤ +(2<sup>n−1</sup>)</span>', isCorrect: true },
+          { id: 'd1', html: '<span class="expr">−b ≤ int ≤ +(2<sup>n−1</sup> − b)</span>', isCorrect: false },
+          { id: 'd2', html: '<span class="expr">0 ≤ int ≤ 2<sup>n</sup> − 1</span>', isCorrect: false },
           { id: 'd3', html: '<span class="expr">−(2<sup>n−1</sup> − 1) ≤ int ≤ +(2<sup>n−1</sup> − 1)</span>', isCorrect: false },
           { id: 'd4', html: '<span class="expr">−(2<sup>n−1</sup>) ≤ int ≤ +(2<sup>n−1</sup> − 1)</span>', isCorrect: false }
         ],
-        hint: 'Nezapomeňte, že v binárním formátu IEEE 754 je posunutí b = 2^(n−1) − 1 a hodnoty E = 0..2^n−1 po odečtení b dávají −b až +(2^n − 1 − b), přičemž v zápisu předmětu jde o vyjádření pomocí −b a (2^{n−1}−b)? Ověřte rozdíl mezi b = 2^{n−1}−1 a obecným zápisem s b.',
-        explanation: 'V testovém zadání ZDS je rozsah zapsán pomocí parametru posunutí <em>b</em> jako <span class="expr">−b ≤ int ≤ +(2<sup>n−1</sup> − b)</span> (pro obecnou interpretaci rozsahu vzhledem k posunutí b v předmětu ZDS).'
+        hint: 'Pro n-bitové pole exponentu (0..2^n − 1) s posunutím bias b = 2^(n−1) − 1 odečtěte b od minimální (0) a maximální (2^n − 1) hodnoty.',
+        explanation: 'Pro n-bitové pole exponentu platí posunutí <em>b</em> = 2<sup>n−1</sup> − 1. Odečtením <em>b</em> od rozsahu 0 až 2<sup>n</sup> − 1 získáme minimum 0 − (2<sup>n−1</sup> − 1) = −(2<sup>n−1</sup> − 1) a maximum (2<sup>n</sup> − 1) − (2<sup>n−1</sup> − 1) = +2<sup>n−1</sup> (např. pro binary16: n = 5, b = 15 ⇒ rozsah −15 až +16).'
       });
     },
 
